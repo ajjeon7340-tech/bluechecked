@@ -63,7 +63,7 @@ export const PrivacyPolicy: React.FC<Props> = ({ onBack }) => {
               <strong className="text-stone-700">Subscription state.</strong> If you purchase diem Pro, we store the Apple transaction identifier and the renewal/expiry timestamps reported by Apple. We do not see or store your payment method, card number, or billing address — all payment is handled by Apple.
             </p>
             <p className="text-stone-500 leading-relaxed text-sm">
-              <strong className="text-stone-700">Post checks.</strong> When you check a post in the iOS app, we ask for your consent first. We then process the text read from your screenshot, or the link you choose, together with your sign-in token. If photo detection is on, we also process a resized copy of your photo with its metadata removed. Your check history is stored on your phone. If you report a result, we keep the reported answer and your note, without the photo.
+              <strong className="text-stone-700">Post checks.</strong> When you check a post in the iOS app, we ask for your consent first. We then process the text read from your screenshot, or the link you choose, together with your sign-in token. When you check a post, your account name, email address, and Saved library are not sent to outside checking companies; your sign-in token goes only to our server and to Supabase, our sign-in service. If photo detection is on, we also process a resized copy of your photo with its metadata removed. Your check history is stored on your phone. If you are signed in, our server also saves a record of each check to your account in Supabase: the result, its sources, and up to 280 characters of the post text, but not the photo. If you report a result, we keep the reported answer and your note, without the photo.
             </p>
             <p className="text-stone-500 leading-relaxed text-sm">
               <strong className="text-stone-700">Usage counts.</strong> To apply usage limits and prevent abuse, we keep a hashed identifier with a monthly check count, and counts by IP address.
@@ -130,8 +130,8 @@ export const PrivacyPolicy: React.FC<Props> = ({ onBack }) => {
                   </tr>
                   <tr className="border-b border-stone-50">
                     <td className="py-2 pr-4">Supabase</td>
-                    <td className="py-2 pr-4">Database and file storage</td>
-                    <td className="py-2">All account data and saves</td>
+                    <td className="py-2 pr-4">Sign-in, database and file storage</td>
+                    <td className="py-2">All account data and saves; sign-in token; check records</td>
                   </tr>
                   <tr className="border-b border-stone-50">
                     <td className="py-2 pr-4">Cloudflare</td>
@@ -147,6 +147,11 @@ export const PrivacyPolicy: React.FC<Props> = ({ onBack }) => {
                     <td className="py-2 pr-4">Sightengine</td>
                     <td className="py-2 pr-4">AI photo detection</td>
                     <td className="py-2">Resized photo you check, without metadata</td>
+                  </tr>
+                  <tr className="border-b border-stone-50">
+                    <td className="py-2 pr-4">The site a link is from (for example YouTube, X, TikTok, Reddit, Instagram, Threads)</td>
+                    <td className="py-2 pr-4">Reads the public post behind a link you check</td>
+                    <td className="py-2">The link you check</td>
                   </tr>
                   <tr>
                     <td className="py-2 pr-4">Jina AI</td>
