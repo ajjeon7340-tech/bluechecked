@@ -35,7 +35,7 @@ export const PrivacyPolicy: React.FC<Props> = ({ onBack }) => {
         <h1 className="text-4xl font-semibold text-stone-900 tracking-tight leading-tight mb-4">
           Privacy Policy
         </h1>
-        <p className="text-stone-400 text-sm mb-12">Last updated: April 26, 2026</p>
+        <p className="text-stone-400 text-sm mb-12">Last updated: December 24, 2026</p>
 
         <div className="space-y-6">
 
@@ -63,6 +63,12 @@ export const PrivacyPolicy: React.FC<Props> = ({ onBack }) => {
               <strong className="text-stone-700">Subscription state.</strong> If you purchase diem Pro, we store the Apple transaction identifier and the renewal/expiry timestamps reported by Apple. We do not see or store your payment method, card number, or billing address — all payment is handled by Apple.
             </p>
             <p className="text-stone-500 leading-relaxed text-sm">
+              <strong className="text-stone-700">Post checks.</strong> When you check a post in the iOS app, we ask for your consent first. We then process the text read from your screenshot, or the link you choose, together with your sign-in token. If photo detection is on, we also process a resized copy of your photo with its metadata removed. Your check history is stored on your phone. If you report a result, we keep the reported answer and your note, without the photo.
+            </p>
+            <p className="text-stone-500 leading-relaxed text-sm">
+              <strong className="text-stone-700">Usage counts.</strong> To apply usage limits and prevent abuse, we keep a hashed identifier with a monthly check count, and counts by IP address.
+            </p>
+            <p className="text-stone-500 leading-relaxed text-sm">
               <strong className="text-stone-700">Device information for support.</strong> Diagnostic information such as iOS version and app version may be attached to crash reports if you have iOS crash reporting enabled. We do not link this information to your account.
             </p>
             <p className="text-stone-500 leading-relaxed text-sm">
@@ -75,6 +81,7 @@ export const PrivacyPolicy: React.FC<Props> = ({ onBack }) => {
             <ul className="space-y-2 text-sm text-stone-500">
               <li className="flex gap-2"><span className="text-stone-300 shrink-0">—</span><span>To provide the Service: store, display, search, and sync your saves across your devices.</span></li>
               <li className="flex gap-2"><span className="text-stone-300 shrink-0">—</span><span>To enable Spaces: share saves with people you have explicitly invited.</span></li>
+              <li className="flex gap-2"><span className="text-stone-300 shrink-0">—</span><span>To check posts: compare claims with web sources and look for signs of AI-made photos.</span></li>
               <li className="flex gap-2"><span className="text-stone-300 shrink-0">—</span><span>To process subscriptions through Apple's StoreKit.</span></li>
               <li className="flex gap-2"><span className="text-stone-300 shrink-0">—</span><span>To respond to your support requests at team@diem.ee.</span></li>
               <li className="flex gap-2"><span className="text-stone-300 shrink-0">—</span><span>To diagnose crashes and improve reliability.</span></li>
@@ -90,7 +97,7 @@ export const PrivacyPolicy: React.FC<Props> = ({ onBack }) => {
               Your account and saves are stored on Supabase infrastructure (Supabase Inc., United States). Data is encrypted in transit (TLS) and at rest. Photos and screenshots are stored in Supabase Storage; structured data in Supabase Postgres.
             </p>
             <p className="text-stone-500 leading-relaxed text-sm">
-              URL summary generation is performed by a Cloudflare Worker we operate. The worker fetches the URL you saved, extracts metadata, and returns it. The URL is logged transiently for caching and is discarded within 24 hours. The worker does not see your account identifier.
+              Link summaries and post checks run on a Cloudflare Worker we operate. For summaries, it fetches the link you saved, creates a summary with Google Gemini, and caches the result for up to 30 days. For post checks, it sends the content to the processors listed in section 5 and returns the answer to your phone.
             </p>
           </section>
 
@@ -100,7 +107,7 @@ export const PrivacyPolicy: React.FC<Props> = ({ onBack }) => {
               When you invite someone to a Space, the items in that Space become visible to every member of that Space. Their email and display name become visible to other members. You can remove a member at any time, which immediately revokes their access to items in that Space.
             </p>
             <p className="text-stone-500 leading-relaxed text-sm">
-              We do not otherwise share your content with anyone.
+              Apart from the processors listed in section 5, we do not share your content with anyone.
             </p>
           </section>
 
@@ -126,16 +133,31 @@ export const PrivacyPolicy: React.FC<Props> = ({ onBack }) => {
                     <td className="py-2 pr-4">Database and file storage</td>
                     <td className="py-2">All account data and saves</td>
                   </tr>
-                  <tr>
+                  <tr className="border-b border-stone-50">
                     <td className="py-2 pr-4">Cloudflare</td>
-                    <td className="py-2 pr-4">Edge runtime for URL summarization</td>
-                    <td className="py-2">URLs you save (transient)</td>
+                    <td className="py-2 pr-4">Runs link summaries and post checks</td>
+                    <td className="py-2">Links you save; text, links, and photos you check; IP address</td>
+                  </tr>
+                  <tr className="border-b border-stone-50">
+                    <td className="py-2 pr-4">Google (Gemini, Search, Places)</td>
+                    <td className="py-2 pr-4">Link summaries, comparing claims with web sources, place details</td>
+                    <td className="py-2">Text and links you save or check</td>
+                  </tr>
+                  <tr className="border-b border-stone-50">
+                    <td className="py-2 pr-4">Sightengine</td>
+                    <td className="py-2 pr-4">AI photo detection</td>
+                    <td className="py-2">Resized photo you check, without metadata</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 pr-4">Jina AI</td>
+                    <td className="py-2 pr-4">Reads the page behind a link</td>
+                    <td className="py-2">Links you save or check</td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <p className="text-stone-500 leading-relaxed text-sm">
-              We have data processing agreements with each processor.
+              Google may keep the text it receives for post checks for up to 30 days.
             </p>
           </section>
 
@@ -169,7 +191,9 @@ export const PrivacyPolicy: React.FC<Props> = ({ onBack }) => {
               <li className="flex gap-2"><span className="text-stone-300 shrink-0">—</span><span><strong className="text-stone-700">Active accounts:</strong> data is kept as long as your account exists.</span></li>
               <li className="flex gap-2"><span className="text-stone-300 shrink-0">—</span><span><strong className="text-stone-700">Deleted accounts:</strong> data is purged within 30 days of deletion request. Backups are rotated within 60 days.</span></li>
               <li className="flex gap-2"><span className="text-stone-300 shrink-0">—</span><span><strong className="text-stone-700">Support emails:</strong> kept for 2 years.</span></li>
-              <li className="flex gap-2"><span className="text-stone-300 shrink-0">—</span><span><strong className="text-stone-700">Cloudflare URL cache:</strong> 24 hours.</span></li>
+              <li className="flex gap-2"><span className="text-stone-300 shrink-0">—</span><span><strong className="text-stone-700">Link summary cache:</strong> up to 30 days.</span></li>
+              <li className="flex gap-2"><span className="text-stone-300 shrink-0">—</span><span><strong className="text-stone-700">Usage counts:</strong> up to 40 days.</span></li>
+              <li className="flex gap-2"><span className="text-stone-300 shrink-0">—</span><span><strong className="text-stone-700">Reported results:</strong> up to 1 year.</span></li>
             </ul>
           </section>
 
