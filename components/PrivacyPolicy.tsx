@@ -63,7 +63,7 @@ export const PrivacyPolicy: React.FC<Props> = ({ onBack }) => {
               <strong className="text-stone-700">Subscription state.</strong> If you purchase diem Pro, we store the Apple transaction identifier and the renewal/expiry timestamps reported by Apple. We do not see or store your payment method, card number, or billing address — all payment is handled by Apple.
             </p>
             <p className="text-stone-500 leading-relaxed text-sm">
-              <strong className="text-stone-700">Post checks.</strong> The iOS app asks for your consent when you first open it, before anything is sent for checking; if you decline, it asks again when you start a check, and you can turn sending off in Settings. We then process the text read from your screenshot, or the link you choose, together with your sign-in token. When you check a post, your account name, email address, and Saved library are not sent to outside checking companies; your sign-in token goes only to our server and to Supabase, our sign-in service. If photo detection is on, we also send a resized copy of your photo, with its metadata removed, to Sightengine; we do not send the screenshot or photo itself to Google. For a link to a web page or to a public Instagram, Reddit, Threads, or X post, our server may also download the main preview photo published for it and send that photo as downloaded, without resizing it or removing metadata, to Sightengine (when photo detection is on) to look for signs of AI generation, and to Google Gemini to read any text in it, which we then check like the rest of the post. We do not do this for YouTube, TikTok, or Instagram Reels links, or for posts we detect as videos. Our server does not keep these photos. Your check history is stored on your phone. If you report a result, we keep the reported answer, including its claims, sources, and any short excerpt of the post in it, and your note, without the photo.
+              <strong className="text-stone-700">Post checks.</strong> The iOS app asks for your consent when you first open it, before anything is sent for checking; if you decline, it asks again when you start a check, and you can turn sending off in Settings. We then process the text read from your screenshot, or the link you choose, together with your sign-in token. When you check a post, your account name, email address, and Saved library are not sent to outside checking companies; your sign-in token goes only to our server and to Supabase, our sign-in service. If photo detection is on, we also send a resized copy of your photo or screenshot, with its metadata removed, to Sightengine to look for signs of AI generation. Only when that check scores it as looking AI-made, or as unclear, do we also send the same resized copy to Google Gemini to describe what looks odd in it. Otherwise we do not send your photo or screenshot to Google. For a link to a web page or to a public Instagram, Reddit, Threads, or X post, our server may also download the main preview photo published for it and send that photo as downloaded, without resizing it or removing metadata, to Sightengine (when photo detection is on) to look for signs of AI generation, and to Google Gemini to read any text in it, which we then check like the rest of the post. If the AI-photo check scores that preview photo as looking AI-made, or as unclear, Gemini is also asked to describe what looks odd in it. We do not download a preview photo for checking from YouTube, TikTok, or Instagram Reels links, or from posts we detect as videos. For an Instagram video, our server may download its cover image only to show it to you in the app; that cover is not sent to Sightengine or Google. Our server does not keep these photos. Your check history is stored on your phone. If you report a result, we keep the reported answer, including its claims, sources, and any short excerpt of the post in it, and your note, without the photo.
             </p>
             <p className="text-stone-500 leading-relaxed text-sm">
               <strong className="text-stone-700">Usage counts.</strong> To apply usage limits and prevent abuse, we keep a hashed identifier with a monthly check count, and counts by IP address.
@@ -140,8 +140,8 @@ export const PrivacyPolicy: React.FC<Props> = ({ onBack }) => {
                   </tr>
                   <tr className="border-b border-stone-50">
                     <td className="py-2 pr-4">Google (Gemini, Search, Places)</td>
-                    <td className="py-2 pr-4">Link summaries, comparing claims with web sources, reading text in a link's preview photo, place details</td>
-                    <td className="py-2">Text and links you save or check; the preview photo of a link you check</td>
+                    <td className="py-2 pr-4">Link summaries, comparing claims with web sources, reading text in a link's preview photo, describing visible oddities in photos flagged by the AI check, place details</td>
+                    <td className="py-2">Text and links you save or check; the preview photo of a link you check; a resized copy, without metadata, of a photo or screenshot you check, only when the AI check scores it as looking AI-made or unclear</td>
                   </tr>
                   <tr className="border-b border-stone-50">
                     <td className="py-2 pr-4">Sightengine</td>
@@ -150,7 +150,7 @@ export const PrivacyPolicy: React.FC<Props> = ({ onBack }) => {
                   </tr>
                   <tr className="border-b border-stone-50">
                     <td className="py-2 pr-4">The site a link is from and the host of its preview photo (for example YouTube, X, TikTok, Reddit, Instagram, Threads)</td>
-                    <td className="py-2 pr-4">Reads the public post or page behind a link you check and downloads its preview photo</td>
+                    <td className="py-2 pr-4">Reads the public post or page behind a link you check and downloads its preview photo when the site allows it (for an Instagram video, its cover, only to show it)</td>
                     <td className="py-2">The link you check; the address of its preview photo</td>
                   </tr>
                   <tr>
@@ -162,7 +162,7 @@ export const PrivacyPolicy: React.FC<Props> = ({ onBack }) => {
               </table>
             </div>
             <p className="text-stone-500 leading-relaxed text-sm">
-              For post checks we use the paid Gemini API, and Google does not use what we send or its answers to improve Google products. Google keeps the content it receives for post checks, including text, links, preview photos, and its answers, for up to 55 days to detect misuse, and authorized Google staff may review flagged activity. For Google Search grounding, Google keeps this content for 30 days and may use it to debug and test the systems that support that feature.
+              For post checks we use the paid Gemini API, and Google does not use what we send or its answers to improve Google products. Google keeps the content it receives for post checks, including text, links, preview photos, photos and screenshots you check that are sent to it, and its answers, for up to 55 days to detect misuse, and authorized Google staff may review flagged activity. For Google Search grounding, Google keeps this content for 30 days and may use it to debug and test the systems that support that feature.
             </p>
           </section>
 
